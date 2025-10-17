@@ -1,13 +1,12 @@
 <script setup lang="ts">
-    import { ref } from 'vue'
-    import type { Project } from '../data/projects'
-    import type { JobProfile } from '../data/profiles'
-    import Modal from './Modal.vue';
+import { ref } from 'vue'
+import type { Project } from '../data/projects'
+import type { Profile } from '../data/profile'
+import Modal from './Modal.vue'
 
-    const props = defineProps<{ project: Project; profile: JobProfile }>()
-    const open = ref(false)
+const props = defineProps<{ project: Project; profile: Profile }>()
+const open = ref(false)
 </script>
-
 
 <template>
   <article class="card">
@@ -15,7 +14,6 @@
       <img v-if="project.thumb" :src="project.thumb" :alt="project.title" />
       <span v-else>{{ project.title }}</span>
     </div>
-
     <div class="content">
       <h3>{{ project.title }}</h3>
       <p>{{ project.summary }}</p>
